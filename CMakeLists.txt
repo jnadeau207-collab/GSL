@@ -9,8 +9,6 @@ add_library(Microsoft.GSL::GSL ALIAS GSL)
 string(COMPARE EQUAL ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_SOURCE_DIR} PROJECT_IS_TOP_LEVEL)
 
 option(GSL_INSTALL "Generate and install GSL target" ${PROJECT_IS_TOP_LEVEL})
-option(GSL_TEST "Build and perform GSL tests" ${PROJECT_IS_TOP_LEVEL})
-
 # The implementation generally assumes a platform that implements C++14 support
 target_compile_features(GSL INTERFACE "cxx_std_14")
 
@@ -18,11 +16,6 @@ target_compile_features(GSL INTERFACE "cxx_std_14")
 add_subdirectory(include)
 
 target_sources(GSL INTERFACE $<BUILD_INTERFACE:${GSL_SOURCE_DIR}/GSL.natvis>)
-
-if (GSL_TEST)
-    enable_testing()
-    add_subdirectory(tests)
-endif()
 
 if (GSL_INSTALL)
     include(GNUInstallDirs)

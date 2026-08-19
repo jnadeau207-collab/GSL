@@ -18,7 +18,7 @@ jobs:
         with:
           cmakeVersion: 3.14.0
       - name: Configure GSL
-        run: cmake -S . -B build -G "Ninja" -D GSL_TEST=OFF -D CMAKE_INSTALL_PREFIX=${GITHUB_WORKSPACE}/build/install
+        run: cmake -S . -B build -G "Ninja" -D CMAKE_INSTALL_PREFIX=${GITHUB_WORKSPACE}/build/install
       - name: Install GSL
         run: cmake --build build --target install
       - name: Test GSL find_package support
